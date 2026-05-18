@@ -438,7 +438,7 @@ Resultado: adaptación masiva sin cambio de ERP del cliente final.
 
 ## Sistema operativo de ingeniería aplicado
 
-Este proyecto sigue un sistema operativo de ingeniería propio del autor, replicado y mejorado cross-proyecto a lo largo de 13+ proyectos del ecosistema. La documentación es activo de primera clase, no afterthought.
+Este proyecto sigue un sistema operativo de ingeniería propio del autor, replicado y mejorado cross-proyecto a lo largo de múltiples proyectos del ecosistema. La documentación es activo de primera clase, no afterthought.
 
 **5 protocolos doctrinales activos**:
 
