@@ -1,0 +1,51 @@
+{
+  "_comment": "Ejemplo SINTÉTICO de payload de factura para ilustrar la API de SelloQR. Todos los datos son ficticios: NIF generado, nombre inventado, importes redondos. No corresponde a ningún cliente real.",
+  "invoice_id": "inv_demo_a1b2c3d4",
+  "tenant_id": "tnt_demo_gestoria_01",
+  "emisor": {
+    "nif": "B12345678",
+    "razon_social": "Empresa Demo S.L.",
+    "direccion": "Calle Ejemplo 1, 28001 Madrid"
+  },
+  "receptor": {
+    "nif": "47123456A",
+    "nombre": "Cliente Demo Autónomo",
+    "direccion": "Avenida Sintética 42, 46001 Valencia"
+  },
+  "fecha_emision": "2026-05-14T10:00:00+02:00",
+  "concepto": "Servicios de consultoría — periodo mayo 2026",
+  "lineas": [
+    {
+      "descripcion": "Hora de consultoría técnica",
+      "cantidad": 10,
+      "precio_unitario": 80.00,
+      "iva_porcentaje": 21
+    }
+  ],
+  "totales": {
+    "base_imponible": 800.00,
+    "iva": 168.00,
+    "total": 968.00,
+    "moneda": "EUR"
+  },
+  "qr_tributario": {
+    "version": "1.0",
+    "algoritmo": "HMAC-SHA256",
+    "payload_url": "https://verifactu-mock.selloqr.example/v/inv_demo_a1b2c3d4",
+    "_nota": "En producción real, el QR tributario apunta al verificador AEAT con firma HMAC verificable."
+  },
+  "qr_pago": {
+    "proveedor": "Stripe",
+    "checkout_url": "https://checkout.stripe.com/c/pay/cs_demo_xxxxxxxxx",
+    "_nota": "Enlace de pago dinámico generado por Stripe. URL del ejemplo es ficticia."
+  },
+  "audit": {
+    "evento": "invoice_emitted",
+    "timestamp": "2026-05-14T10:00:05+02:00",
+    "hash_anterior": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash_actual": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+    "_nota": "Hash chain SHA256. Cada audit event referencia el anterior."
+  },
+  "estado": "emitted",
+  "_nota_inmutabilidad": "Una vez en estado 'emitted', esta factura no puede modificarse. Cualquier intento de cambio queda registrado en audit log y rechazado."
+}
