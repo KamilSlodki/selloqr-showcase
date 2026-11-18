@@ -9,19 +9,19 @@
 [![Status](https://img.shields.io/badge/status-producci%C3%B3n%20AEAT%20real-brightgreen.svg)](#estado)
 [![Compliance](https://img.shields.io/badge/compliance-RD%201007%2F2023-blue.svg)](#compliance)
 [![Role](https://img.shields.io/badge/role-B2B%20Delivery%20Engineer%20%C2%B7%20AI%2FAutomation-blueviolet.svg)](#contacto)
-[![ADRs](https://img.shields.io/badge/ADRs-82%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
-[![Tests](https://img.shields.io/badge/tests-4000%2B%20passing-success.svg)](#estado)
+[![ADRs](https://img.shields.io/badge/ADRs-110%2B%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
+[![Tests](https://img.shields.io/badge/tests-6000%2B-success.svg)](#estado)
 [![Engineering Doctrine](https://img.shields.io/badge/engineering%20doctrine-5%20protocols%20%C2%B7%2060%2B%20files-9cf.svg)](#sistema-operativo-de-ingeniería-aplicado)
 [![Stack](https://img.shields.io/badge/stack-FastAPI%20%7C%20React%20%7C%20PostgreSQL-informational.svg)](#stack-técnico)
 
 > **Para clientes B2B / fractional CTO** — sistema SaaS multi-tenant en producción contra AEAT real (RD 1007/2023), con audit trail criptográfico append-only, FSM de inmutabilidad fiscal, observabilidad propia con Guardian custom, GDPR + LOPDGDD. Disciplina de delivery institucional con runbooks, postmortems y certificación FNMT activa.
 >
-> **Para founding / staff AI roles** — 82 ADRs versionadas, 4 000+ tests passing, 0 fugas cross-tenant en suite de invariantes, OCR multi-backend con confianza ≥ 96 %, Dependabot 0 alerts (de 19 históricas), DAST mandatory en staging, observabilidad funcional con E2E canaries.
+> **Para founding / staff AI roles** — 110+ ADRs versionadas, 6 000+ tests, 0 fugas cross-tenant en suite de invariantes, OCR multi-backend con confianza ≥ 96 %, alertas de dependencias priorizadas por exposición, DAST mandatory en staging, observabilidad funcional con E2E canaries.
 
 <table>
 <tr>
 <td align="center" width="33%"><sub>PRODUCCIÓN AEAT REAL</sub><br/><b>RD 1007/2023</b><br/><sub>VeriFactu activo · certificado FNMT</sub></td>
-<td align="center" width="33%"><sub>DECISIONES + TESTS</sub><br/><b>82 ADRs · 4 000+ tests</b><br/><sub>3 100 backend + 1 016 frontend</sub></td>
+<td align="center" width="33%"><sub>DECISIONES + TESTS</sub><br/><b>110+ ADRs · 6 000+ tests</b><br/><sub>backend y frontend</sub></td>
 <td align="center" width="33%"><sub>MULTI-TENANT ISOLATION</sub><br/><b>0 fugas cross-tenant</b><br/><sub>suite de invariantes automatizada</sub></td>
 </tr>
 </table>
@@ -263,7 +263,7 @@ Documentación detallada: [docs/architecture.md](docs/architecture.md).
 
 ## Decisiones arquitectónicas seleccionadas
 
-El proyecto mantiene **82 ADRs versionadas** (numeradas `ADR-0001` a `ADR-0082`) en el repositorio privado. Cinco que ejemplifican el criterio aplicado:
+El proyecto mantiene **110+ ADRs versionadas** en el repositorio privado. Cinco que ejemplifican el criterio aplicado:
 
 | ADR | Decisión | Por qué importa |
 |---|---|---|
@@ -273,7 +273,7 @@ El proyecto mantiene **82 ADRs versionadas** (numeradas `ADR-0001` a `ADR-0082`)
 | **ADR-0021** | **Guardian Hybrid**: sistema de monitoreo propio en vez de Datadog / NewRelic | `daily_check.sh` (16+ health checks) + `collect_incident.sh` (bundle `.tgz` para diagnóstico asistido por IA) + Uptime Kuma + cron jobs + alertas email vía SMTP. Coste ≈ 0 €/mes vs. suscripción enterprise ≈ 300 €/mes. Apropiado para fase actual; observabilidad enterprise sigue disponible vía OTel cuando escale. |
 | **ADR-0066** | DAST obligatorio en staging como gate bloqueante pre-producción | Complementario a SAST (Semgrep + Bandit + detect-secrets en CI). Define responsible disclosure policy. |
 
-(Las 77 ADRs restantes cubren auth, cifrado, pagos, observabilidad fina, GDPR, supply-chain security, entitlements, gestoría multi-cliente, runbooks operativos, etc. No se publican individualmente para preservar IP, pero la metodología es replicable.)
+(El resto de ADRs cubren auth, cifrado, pagos, observabilidad fina, GDPR, supply-chain security, entitlements, gestoría multi-cliente, runbooks operativos, etc. No se publican individualmente para preservar IP, pero la metodología es replicable.)
 
 ---
 
@@ -336,7 +336,7 @@ Selección de seis incidentes / decisiones cripto-sistémicas resueltas durante 
 | **Cumplimiento backups** | Diario automatizado + verificación de antigüedad < 26 h por Guardian | Backup falla → daily check pasa a estado `FAILED` → alerta email automática. |
 | **Tiempo de adaptación cliente** | < 2 minutos del primer PDF a factura sellada | Pipeline OCR multi-backend con confianza por documento. Validación robusta rechaza PDFs corruptos / encriptados antes del sello. |
 | **Cuenta demo viva** | 30 facturas + 7 clientes sintéticos, accesible desde la landing | Permite a un visitante experimentar el producto sin onboarding. |
-| **Dependencias** | Dependabot: 0 alertas abiertas (de 19 históricas) | Política de mantenimiento activo + supply-chain security (ADR-0068). |
+| **Dependencias** | Dependabot activo; alertas priorizadas por exposición y desplegadas con verificación y vuelta atrás | Política de mantenimiento activo + supply-chain security (ADR-0068). |
 
 ---
 
@@ -349,9 +349,21 @@ Métricas representativas del entorno operativo:
 - **Latencia objetivo**: 500 ms endpoints normales · 200 ms verificación pública (UX scanners) · 5 000 ms OCR / parsing.
 - **Inmutabilidad verificada**: 100 % de facturas con status `emitted` cumplen invariante de no-modificación (FSM enforced + test suite automatizado).
 - **Multi-tenancy isolation**: 0 fugas en suite de invariantes cross-tenant.
-- **82 ADRs versionadas** + **4 000+ tests passing** (3 100 backend + 1 016 frontend) + **Dependabot 0 alerts**.
+- **110+ ADRs versionadas** + **6 000+ tests**.
 
 Detalle operacional: ver sección [Escala y operación](#escala-y-operación). Métricas absolutas adicionales (facturas procesadas, ingresos, clientes activos): bajo NDA en demos guiadas.
+
+---
+
+## Novedades (septiembre-noviembre 2026)
+
+- **Primer cliente de pago** en producción desde agosto de 2026.
+- **Despliegues verificados por efecto**, no por "el CI está verde": tras el despliegue del 04/11, los 806 PDF de referencia salieron con el mismo SHA-256 que antes, y la verificación pública del cliente real respondió igual.
+- **Puerta del signo**: una factura con total negativo en un tipo que no lo admite (F1, F2, F3) ya no se sella ni se remite. La regla se vio fallar en el contenedor antes de arreglarla.
+- **Lector de facturas más estricto**: distingue el número de factura de la fecha y extrae el nombre del emisor.
+- **Retirar en vez de reparar**: un segundo camino de estampado, sin uso medido y fuera del motor único de colocación, se eliminó con un guard de clase en el CI para que no vuelva.
+- **Fallo silencioso cazado**: una tarea programada moría cada noche por el límite duro de Celery porque tres `except Exception` se tragaban el aviso del límite blando. Ahora todo `except` dentro de una tarea relanza ese aviso, y el criterio de aceptación es el informe del guardián, no la fecha de un fichero.
+- **Seguridad de dependencias**: las alertas se priorizan por exposición (las librerías que abren los archivos de los clientes van primero) y se despliegan con verificación y vuelta atrás preparada.
 
 ---
 
@@ -406,7 +418,7 @@ Detalle operacional: ver sección [Escala y operación](#escala-y-operación). M
 | Inmutabilidad fiscal | FSM enforced · tests automáticos sobre status `emitted` (ADR-0003) |
 | Audit trail | Append-only + SHA-256 (ADR-0057) |
 | Auth & sesiones | Argon2id + HttpOnly cookies + refresh token rotation + 2FA (ADR-0008/0031/0034/0035) |
-| Supply chain | Dependabot 0 alerts · SAST (Semgrep + Bandit + detect-secrets) · DAST mandatory staging (ADR-0066/0067/0068) |
+| Supply chain | Dependabot activo · SAST (Semgrep + Bandit + detect-secrets) · DAST mandatory staging (ADR-0066/0067/0068) |
 
 ---
 
