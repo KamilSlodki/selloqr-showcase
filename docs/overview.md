@@ -10,7 +10,7 @@ El usuario sube facturas PDF, SelloQR las sella con un **doble QR** (uno tributa
 
 ## Por qué existe
 
-VERI\*FACTU obliga a partir de 2026-2027 a emitir facturas con un sello fiscal verificable. La mayoría de pymes y autónomos:
+VERI\*FACTU obliga, con plazo vigente del 6 de octubre de 2028 tras el aplazamiento de noviembre de 2026, a emitir facturas con un sello fiscal verificable. La mayoría de pymes y autónomos:
 
 - Usan software de facturación legacy o sistemas mixtos (Excel, ERPs antiguos, plantillas Word).
 - No pueden permitirse migrar a un sistema certificado completo (coste y disrupción).

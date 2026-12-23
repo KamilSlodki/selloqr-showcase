@@ -6,16 +6,15 @@
 
 | Métrica | Valor |
 |---------|-------|
-| Decisiones arquitectónicas registradas (ADRs) | **82 versionadas** (numeradas ADR-0001 a ADR-0082) |
-| Tests backend passing | **3 100** (más 54 skipped, 4 xfailed) |
-| Tests frontend passing | **1 016+** |
+| Decisiones arquitectónicas registradas (ADRs) | **110+ versionadas** |
+| Tests backend | **6 000+** entre backend y frontend (recuento estático, diciembre de 2026) |
 | Cobertura de invariantes críticos por tests | 100% (multi-tenancy, inmutabilidad, hash chain, HMAC, fiscal chain) |
 | Gates pre-merge automatizados | ruff, Bandit, detect-secrets, eslint, prettier, code-health, no-broad-exceptions, no-print |
 | Gates CI | Semgrep SAST (p/python + p/owasp-top-ten), pytest backend, npm test frontend, compliance lint |
 | Gates pre-prod | **DAST obligatorio en staging** (ADR-0066) |
 | Threat model | STRIDE completo y documentado |
 | Compliance audit RD 1007/2023 | Producción real contra AEAT, namespace 4-params strict |
-| Dependabot | **0 alertas abiertas** (de 19 históricas) |
+| Dependabot | Activo. Las alertas se priorizan por exposición y se despliegan por tandas con verificación y vuelta atrás; no se declara una cifra de alertas abiertas porque cambia cada semana |
 
 ## Performance
 

@@ -11,7 +11,7 @@
 [![Role](https://img.shields.io/badge/role-B2B%20Delivery%20Engineer%20%C2%B7%20AI%2FAutomation-blueviolet.svg)](#contacto)
 [![ADRs](https://img.shields.io/badge/ADRs-110%2B%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
 [![Tests](https://img.shields.io/badge/tests-6000%2B-success.svg)](#estado)
-[![Engineering Doctrine](https://img.shields.io/badge/engineering%20doctrine-5%20protocols%20%C2%B7%2060%2B%20files-9cf.svg)](#sistema-operativo-de-ingeniería-aplicado)
+[![Engineering Doctrine](https://img.shields.io/badge/engineering%20doctrine-12%20protocols%20%C2%B7%2045%2B%20files-9cf.svg)](#sistema-operativo-de-ingeniería-aplicado)
 [![Stack](https://img.shields.io/badge/stack-FastAPI%20%7C%20React%20%7C%20PostgreSQL-informational.svg)](#stack-técnico)
 
 > **Para clientes B2B / fractional CTO** — sistema SaaS multi-tenant en producción contra AEAT real (RD 1007/2023), con audit trail criptográfico append-only, FSM de inmutabilidad fiscal, observabilidad propia con Guardian custom, GDPR + LOPDGDD. Disciplina de delivery institucional con runbooks, postmortems y certificación FNMT activa.
@@ -30,10 +30,7 @@
 
 ## El problema
 
-La normativa **VERI\*FACTU (RD 1007/2023)** obliga a empresas y autónomos en España a emitir facturas con sello fiscal verificable por la AEAT. Las fechas oficiales:
-
-- **2026-01-01**: obligatoriedad para sujetos de Impuesto de Sociedades.
-- **2027-07-01**: obligatoriedad para autónomos y resto de obligados.
+La normativa **VERI\*FACTU (RD 1007/2023)** obliga a empresas y autónomos en España a emitir facturas con sello fiscal verificable por la AEAT. El calendario se ha movido: tras el aplazamiento publicado en el BOE en noviembre de 2026, el plazo vigente para que los obligados tengan adaptados sus sistemas es el **6 de octubre de 2028**. Los plazos anteriores (2026 y 2027) ya no aplican. SelloQR adaptó su web y su material al nuevo plazo el mismo mes de la publicación.
 
 La mayoría de pymes y autónomos se encuentran con dos opciones malas:
 
@@ -48,7 +45,7 @@ SelloQR permite a una empresa o gestoría **adaptar sus facturas existentes** al
 
 1. Sube la factura en PDF.
 2. SelloQR la sella con **doble QR**:
-   - **QR Tributario**: verificable contra AEAT (modo simulado en MVP, integración real en roadmap).
+   - **QR Tributario**: verificable contra la AEAT. Integración real en producción; las cuentas nuevas empiezan en un entorno de pruebas aislado y pasan a envío real al activarse.
    - **QR de Pago**: enlace de cobro inmediato vía Stripe.
 3. La factura sellada queda **inmutable y trazable** según RD 1007/2023.
 
@@ -355,7 +352,11 @@ Detalle operacional: ver sección [Escala y operación](#escala-y-operación). M
 
 ---
 
-## Novedades (septiembre-noviembre 2026)
+## Novedades (septiembre-diciembre 2026)
+
+- **Aplazamiento de VeriFactu absorbido en días**: al publicarse en el BOE el nuevo plazo (6 de octubre de 2028), la web y el material se corrigieron y el despliegue se verificó por efecto (artículo, páginas de gestorías, RSS y título de la portada), sin mover el backend.
+- **Página pública de pago blindada**: los datos de cobro que ve el pagador (cuenta, beneficiario y concepto) salen solo del servidor, nunca de parámetros del enlace. Los tests se vieron en rojo antes del cambio y una sonda de efecto pasó de rojo a verde en los seis casos; la sonda se validó también con la API caída, donde debe responder «indeterminado» y nunca «verde».
+- **Plan de despliegue con revisión adversarial**: cada despliegue pasa cinco preguntas con evidencia y una segunda pasada que intenta refutarlo. La del 29/11 encontró ocho defectos en el propio plan antes de tocar producción.
 
 - **Primer cliente de pago** en producción desde agosto de 2026.
 - **Despliegues verificados por efecto**, no por "el CI está verde": tras el despliegue del 04/11, los 806 PDF de referencia salieron con el mismo SHA-256 que antes, y la verificación pública del cliente real respondió igual.
@@ -433,7 +434,7 @@ Detalle operacional: ver sección [Escala y operación](#escala-y-operación). M
 
 ## Caso de uso típico — gestoría
 
-Una gestoría con 60 clientes pymes necesita que **todos** estén adaptados a VERI\*FACTU antes de julio de 2027.
+Una gestoría con 60 clientes pymes necesita que **todos** estén adaptados a VERI\*FACTU antes del 6 de octubre de 2028.
 
 Flujo con SelloQR:
 
@@ -465,7 +466,7 @@ Este proyecto sigue un sistema operativo de ingeniería propio del autor, replic
 - Cada decisión estructural se documenta como ADR versionada con contexto + alternativas evaluadas + consecuencias + plan de rollout.
 - Cada cambio significativo pasa por `verify-findings` adversarial (auditoría con segundo agente independiente, ratio de ruido objetivo < 15%).
 - Documentación arc42 + C4 (Context + Container) + runbooks operativos + postmortems formales. Detalle completo del protocolo en [`docs/documentation-protocol.md`](docs/documentation-protocol.md).
-- Engineering-playbook propio con **60+ archivos doctrinales cross-proyecto**, evolucionado iterativamente desde incidentes reales.
+- Engineering-playbook propio con **45+ archivos doctrinales vivos cross-proyecto**, evolucionado iterativamente desde incidentes reales.
 
 *Detalles operativos completos del playbook bajo acuerdo de confidencialidad.*
 
@@ -477,7 +478,7 @@ Este proyecto sigue un sistema operativo de ingeniería propio del autor, replic
 Valencia, España
 
 - Email: solutions.satdata@gmail.com
-- LinkedIn: [Kamil Slodki](https://www.linkedin.com/in/kamilslodki/)
+- LinkedIn: [Kamil Slodki](https://www.linkedin.com/in/kamil-adrian-slodki/)
 - Portfolio: [satdata-portfolio](https://github.com/KamilSlodki/satdata-portfolio)
 
 > **Solicita una demo guiada o caso de éxito completo bajo NDA.**
